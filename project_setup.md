@@ -63,5 +63,7 @@ It is very important that the project has a defined structure (organized).
 
 For this game we will use 3 packages: `e.g.dodgethecreeps`, `e.g.dodgethecreeps.game` and `ande.g.dodgethecreeps.screen`.
 
-Resources are usually placed in the "`resources`" folder.
-* **Interface**: Everything related to the user interface.
+Downloaded resources are placed in the following folders:
+1. **Music and sounds**: -> resources/Sounds
+2. **Sprites**: -> resources/Textures
+3. **Font**: -> resources/Interface/Fonts
