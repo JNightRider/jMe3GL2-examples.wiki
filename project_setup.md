@@ -69,4 +69,4 @@ Downloaded resources are placed in the following folders:
 3. **Font**: -> resources/Interface/Fonts
 
 ***
-[Next]()
+[Next](https://github.com/JNightRide/jMe3GL2-examples/wiki/player_scene)
