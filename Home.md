@@ -23,4 +23,4 @@ We prepared some game assets you'll need to download so we can jump straight to 
 
 
 ***
-[Next]()
+[Next](https://github.com/JNightRide/jMe3GL2-examples/wiki/project_setup)
