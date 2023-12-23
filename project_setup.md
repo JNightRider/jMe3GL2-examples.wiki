@@ -67,3 +67,6 @@ Downloaded resources are placed in the following folders:
 1. **Music and sounds**: -> resources/Sounds
 2. **Sprites**: -> resources/Textures
 3. **Font**: -> resources/Interface/Fonts
+
+***
+[Next]()
