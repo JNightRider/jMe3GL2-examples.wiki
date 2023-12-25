@@ -183,7 +183,6 @@ import jme3gl2.physics.ThreadingType;
 import jme3gl2.physics.control.PhysicsBody2D;
 import jme3gl2.renderer.Camera2DRenderer;
 import jme3gl2.util.TimerAppState;
-import jme3gl2.util.input.InputHandlerAppState;
 
 public class Dodgethecreeps extends SimpleApplication {
 
@@ -237,9 +236,6 @@ public class Dodgethecreeps extends SimpleApplication {
         // auxiliary states
         TimerAppState timerAppState = new TimerAppState();
         stateManager.attach(timerAppState);
-        
-        InputHandlerAppState handlerAppState = new InputHandlerAppState();
-        stateManager.attach(handlerAppState);
 
         // set the background color, a type of green.
         viewPort.setBackgroundColor(new ColorRGBA(0.224f, 0.427f, 0.439f, 1.0f));
