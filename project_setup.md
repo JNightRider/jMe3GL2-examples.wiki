@@ -31,11 +31,10 @@ Create a new folder in your project root directory with name 'lib' and edit the 
 
 ```gradle
 repositories {
+...
     // to find libraries in the project's "lib" directory
-    flatDir {
-        dirs "${rootProject.projectDir}/lib"
-    }
-    ...
+    flatDir { dirs "${rootProject.projectDir}/lib" }
+...
 }
 ```
 
