@@ -44,10 +44,134 @@ To start, in the `e.g.dodgethecreeps.game` package, create a new `Player` class 
 
 ```java
 package e.g.dodgethecreeps.game;
-
 ...
 public final class Player extends KinematicBody2D {
+
+    public Player(Dodgethecreeps app) {}
+
+    protected void ready() {
+
+    }
+
+    protected void physicsProcess(float delta) {
+
+    }
+}
+```
+### Model
+
+In the `Player` class, generate a static method where the character models are configured.
+
+```java
+public static Player getNewInstancePlayer(Dodgethecreeps app) {
+    AssetManager assetManager = app.getAssetManager();
+        
+    Material mat = MaterialUtilities.getUnshadedMaterialFromClassPath(assetManager, "Textures/playerGrey_walk1.png");
+    mat.setFloat("AlphaDiscardThreshold", 0.0F);
+        
+    Sprite sprite = new Sprite(1.5F, 1.5F);        
+    Geometry geom = new Geometry("Player", sprite);
+
+    Player player = new Player(app);
+    geom.addControl(animatedSprite);
+    return player;
+}
+```
+### Sprite animation
+
+Add 2 animations for the player character.
+
+```java
 ...
+// Add the following animations.
+AnimatedSprite animatedSprite = new AnimatedSprite();
+animatedSprite.addAnimation("walk", new Texture[] {
+    TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_walk1.png"),
+    TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_walk2.png")
+});
+animatedSprite.addAnimation("up", new Texture[] {
+    TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_up1.png"),
+     TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_up2.png")
+});
+        
+animatedSprite.setSpeed(0.60F);
+geom.addControl(animatedSprite);
+...
+```
+
+Finally add a physical form (Capsule).
+
+```java
+....
+BodyFixture fixture = new BodyFixture(GeometryUtilities.createCapsule(0.8, 1.1));
+fixture.setFilter(new LayerFilter(0));
+
+player.addFixture(fixture);
+player.setMass(MassType.NORMAL);
+....
+```
+
+## Player Class
+
+Your player class must have the following.
+
+```java
+package e.g.dodgethecreeps.game;
+...
+public final class Player extends KinematicBody2D {
+
+    public Player(Dodgethecreeps app) {
+    }
+
+    @Override
+    protected void ready() {
+
+    }
+
+    @Override
+    protected void physicsProcess(float delta) {
+
+    }
+
+    public static Player getNewInstancePlayer(Dodgethecreeps app) {
+        AssetManager assetManager = app.getAssetManager();
+        
+        Material mat = MaterialUtilities.getUnshadedMaterialFromClassPath(assetManager, "Textures/playerGrey_walk1.png");
+        mat.setFloat("AlphaDiscardThreshold", 0.0F);
+        
+        Sprite sprite = new Sprite(1.5F, 1.5F);        
+        Geometry geom = new Geometry("Player", sprite);
+        
+        // Add the following animations.
+        AnimatedSprite animatedSprite = new AnimatedSprite();
+        animatedSprite.addAnimation("walk", new Texture[] {
+            TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_walk1.png"),
+            TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_walk2.png")
+        });
+        animatedSprite.addAnimation("up", new Texture[] {
+            TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_up1.png"),
+            TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_up2.png")
+        });
+        
+        animatedSprite.setSpeed(0.60F);
+        
+        geom.setMaterial(mat);
+        geom.setQueueBucket(RenderQueue.Bucket.Transparent);
+        
+        BodyFixture fixture = new BodyFixture(GeometryUtilities.createCapsule(0.8, 1.1));
+        fixture.setFilter(new LayerFilter(0));
+        
+        Player player = new Player(app);
+        player.addFixture(fixture);
+        player.setMass(MassType.NORMAL);
+        
+        geom.addControl(player);
+        geom.addControl(animatedSprite);
+        return player;
+    }
 }
 ```
 
+***
+
+[Back]() - [Next]()
