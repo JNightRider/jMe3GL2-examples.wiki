@@ -21,6 +21,38 @@ Enter the official '[initializer](https://jmonkeyengine.org/start/)' page offere
 ### 5. Download the project.
 <img src="https://github.com/JNightRide/jMe3GL2-examples/blob/master/wiki_resource/05.png" width="1500" />
 
+## Gradle
+
+Download jMe3GL2 and add it as a local dependency.
+
+### Repositories
+
+Create a new folder in your project root directory with name 'lib' and edit the repository settings
+
+```gradle
+repositories {
+    // to find libraries in the project's "lib" directory
+    flatDir {
+        dirs "${rootProject.projectDir}/lib"
+    }
+    ...
+}
+```
+
+### Dependencies
+
+Don't forget to add the dependencies: **jMe3GL2** and **Dyn4j** (_jMe3GL2_ does not include it as an API)
+```gradle
+dependencies {
+...
+implementation 'org.dyn4j:dyn4j:5.0.1'
+
+// local
+implementation name: 'jMe3GL2-core-2.5-SNAPSHOT'
+...
+}
+```
+
 ## Set up project (code)
 
 This game is designed for portrait mode, so we need to adjust the size of the game window.
