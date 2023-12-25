@@ -174,9 +174,6 @@ import com.jme3.system.AppSettings;
 import com.jme3.system.JmeSystem;
 import com.simsilica.lemur.GuiGlobals;
 
-import e.g.dodgethecreeps.screen.MainSceneAppState;
-import e.g.dodgethecreeps.screen.GameSceneAppState;
-
 import java.awt.Image;
 import java.io.IOException;
 import javax.imageio.ImageIO;
