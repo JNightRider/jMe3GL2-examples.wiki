@@ -67,6 +67,33 @@ Downloaded resources are placed in the following folders:
 1. **Music and sounds**: -> resources/Sounds
 2. **Sprites**: -> resources/Textures
 3. **Font**: -> resources/Interface/Fonts
+4. **Icons (Desktop)**: -> resources/Interface/Icons
+
+## Game states
+
+For this game, we initialize the **jMe3GL2** library as follows.
+
+```java
+@Override
+public void simpleInitApp() {
+     // The physical state is initialized.
+     Dyn4jAppState<PhysicsBody2D> dyn4jAppState = new Dyn4jAppState<>(ThreadingType.PARALLEL);
+     dyn4jAppState.setDebug(false);
+     stateManager.attach(dyn4jAppState);
+      
+     // Set the camera to 2D, with a distance of 5 units.
+     Camera2DRenderer camera2DRenderer = new Camera2DRenderer(Camera2DRenderer.GLRendererType.GL_2D, 5.0F, 0.01F);
+     camera2DRenderer.getJme3GL2Camera().setProperty("InterpolationByTPF", false);
+     stateManager.attach(camera2DRenderer);
+     
+     // auxiliary states
+     TimerAppState timerAppState = new TimerAppState();
+     stateManager.attach(timerAppState);
+      
+     InputHandlerAppState handlerAppState = new InputHandlerAppState();
+     stateManager.attach(handlerAppState);
+}
+```
 
 ***
 [Next](https://github.com/JNightRide/jMe3GL2-examples/wiki/player_scene)
