@@ -74,25 +74,75 @@ Downloaded resources are placed in the following folders:
 For this game, we initialize the **jMe3GL2** library as follows.
 
 ```java
-@Override
-public void simpleInitApp() {
-     // The physical state is initialized.
-     Dyn4jAppState<PhysicsBody2D> dyn4jAppState = new Dyn4jAppState<>(ThreadingType.PARALLEL);
-     dyn4jAppState.setDebug(false);
-     stateManager.attach(dyn4jAppState);
+// The physical state is initialized.
+Dyn4jAppState<PhysicsBody2D> dyn4jAppState = new Dyn4jAppState<>(ThreadingType.PARALLEL);
+dyn4jAppState.setDebug(true);
+stateManager.attach(dyn4jAppState);
       
-     // Set the camera to 2D, with a distance of 5 units.
-     Camera2DRenderer camera2DRenderer = new Camera2DRenderer(Camera2DRenderer.GLRendererType.GL_2D, 5.0F, 0.01F);
-     camera2DRenderer.getJme3GL2Camera().setProperty("InterpolationByTPF", false);
-     stateManager.attach(camera2DRenderer);
+// Set the camera to 2D, with a distance of 5 units.
+Camera2DRenderer camera2DRenderer = new Camera2DRenderer(Camera2DRenderer.GLRendererType.GL_2D, 5.0F, 0.01F);
+camera2DRenderer.getJme3GL2Camera().setProperty("InterpolationByTPF", false);
+stateManager.attach(camera2DRenderer);
      
-     // auxiliary states
-     TimerAppState timerAppState = new TimerAppState();
-     stateManager.attach(timerAppState);
+// auxiliary states
+TimerAppState timerAppState = new TimerAppState();
+stateManager.attach(timerAppState);
       
-     InputHandlerAppState handlerAppState = new InputHandlerAppState();
-     stateManager.attach(handlerAppState);
+InputHandlerAppState handlerAppState = new InputHandlerAppState();
+stateManager.attach(handlerAppState);
+```
+
+For now activate the physics engine debugger, this is useful when we want to see what shapes physical bodies have.
+```java
+...
+dyn4jAppState.setDebug(bool);
+...
+```
+
+## Initialize the GUI
+
+This project uses Lemur for user interfaces.
+- [Lemur Wiki](https://github.com/jMonkeyEngine-Contributions/Lemur/wiki)
+
+### Custom theme
+
+A custom theme is used for this game. Create a new class in package `e.g.dodgethecreeps` as follows:
+
+```java
+public final class LemurGuiStyle {
+    public static void loadAppStyle(AssetManager assetManager) {
+        Styles styles = GuiGlobals.getInstance().getStyles();
+
+        Attributes attrs;
+        TbtQuadBackgroundComponent gradient = TbtQuadBackgroundComponent.create(
+                "/com/simsilica/lemur/icons/bordered-gradient.png",
+                1, 1, 1, 126, 126,
+                1f, false);
+
+        attrs = styles.getSelector("StartButton", "glass");
+
+        attrs.set("color", new ColorRGBA(0.878f, 0.878f, 0.878f, 1));
+        attrs.set("background", gradient.clone());
+        ((TbtQuadBackgroundComponent) attrs.get("background")).setColor(new ColorRGBA(0.298f, 0.282f, 0.333f, 0.8f));
+        attrs.set("insets", new Insets3f(2, 2, 2, 2));
+    }
 }
+```
+
+### Initialize Lemur
+
+Initialize the lemur library with a custom theme
+
+```java
+...
+// Initialize the globals access so that the default
+// components can find what they need.
+GuiGlobals.initialize(this);
+        
+// Set 'glass' as the default style when not specified
+GuiGlobals.getInstance().getStyles().setDefaultStyle("glass");
+LemurGuiStyle.loadAppStyle(assetManager);
+...
 ```
 
 ***
