@@ -4,7 +4,7 @@ In this short first part, we'll set up and organize the project.
 
 jMonkeyEngine is not bound to any specific IDE or SDK and it can be used as any other java library.
 
-We look for the '[initializer](https://jmonkeyengine.org/start/)' that JME3 offers to create projects.
+Enter the official '[initializer](https://jmonkeyengine.org/start/)' page offered by JME3 to create projects.
 
 ### 1. When creating the project, a name is established as well as its domain (initial package that uses java).
 <img src="https://github.com/JNightRide/jMe3GL2-examples/blob/master/wiki_resource/01.png" width="1500" />
@@ -99,6 +99,15 @@ dyn4jAppState.setDebug(bool);
 ...
 ```
 
+## Game background
+
+Use a custom green color as the background for this game.
+
+```java
+// set the background color, a type of green.
+viewPort.setBackgroundColor(new ColorRGBA(0.224f, 0.427f, 0.439f, 1.0f));
+```
+
 ## Initialize the GUI
 
 This project uses Lemur for user interfaces.
@@ -143,6 +152,109 @@ GuiGlobals.initialize(this);
 GuiGlobals.getInstance().getStyles().setDefaultStyle("glass");
 LemurGuiStyle.loadAppStyle(assetManager);
 ...
+```
+
+## Last preparations
+
+Create a method to return the game application settings:
+```java
+public AppSettings getSettings() {
+    return settings;
+}
+```
+## Final code
+
+At the moment your code should look similar to the following:
+```java
+package e.g.dodgethecreeps;
+
+import com.jme3.app.SimpleApplication;
+import com.jme3.math.ColorRGBA;
+import com.jme3.system.AppSettings;
+import com.jme3.system.JmeSystem;
+import com.simsilica.lemur.GuiGlobals;
+
+import e.g.dodgethecreeps.screen.MainSceneAppState;
+import e.g.dodgethecreeps.screen.GameSceneAppState;
+
+import java.awt.Image;
+import java.io.IOException;
+import javax.imageio.ImageIO;
+
+import jme3gl2.physics.Dyn4jAppState;
+import jme3gl2.physics.ThreadingType;
+import jme3gl2.physics.control.PhysicsBody2D;
+import jme3gl2.renderer.Camera2DRenderer;
+import jme3gl2.util.TimerAppState;
+import jme3gl2.util.input.InputHandlerAppState;
+
+public class Dodgethecreeps extends SimpleApplication {
+
+    public static void main(String[] args) {
+        Dodgethecreeps app = new Dodgethecreeps();
+        
+        // This game is designed for portrait mode, so we need to adjust the 
+        // size of the game window.
+        AppSettings settings = new AppSettings(true);
+        settings.setGammaCorrection(false);
+        
+        // set "Width" to 480 and "Height" to 720.
+        settings.setResolution(480, 720);
+        
+        // Set a title for the window and an icon.
+        settings.setTitle("Dodge the Creeps");
+        try {
+            settings.setIcons(new Image[] {
+                ImageIO.read(JmeSystem.getResource("/Interface/Icons/icon_x120.png")),
+                ImageIO.read(JmeSystem.getResource("/Interface/Icons/icon_x186.png")),
+                ImageIO.read(JmeSystem.getResource("/Interface/Icons/icon_x80.png")),
+                ImageIO.read(JmeSystem.getResource("/Interface/Icons/icon_x25.png"))
+            });
+        } catch (IOException e) { }
+        
+        app.setSettings(settings);
+        app.setShowSettings(false); //Settings dialog not supported on mac
+        app.start();
+    }
+
+    @Override
+    public void simpleInitApp() {
+        setDisplayFps(false);
+        setDisplayStatView(false);
+        
+        // Initialize the globals access so that the default
+        // components can find what they need.
+        GuiGlobals.initialize(this);
+        
+        // Set 'glass' as the default style when not specified
+        GuiGlobals.getInstance().getStyles().setDefaultStyle("glass");
+        LemurGuiStyle.loadAppStyle(assetManager);
+        
+        // The physical state is initialized.
+        Dyn4jAppState<PhysicsBody2D> dyn4jAppState = new Dyn4jAppState<>(ThreadingType.PARALLEL);
+        dyn4jAppState.setDebug(false);
+        stateManager.attach(dyn4jAppState);
+        
+        // Set the camera to 2D, with a distance of 5 units.
+        Camera2DRenderer camera2DRenderer = new Camera2DRenderer(Camera2DRenderer.GLRendererType.GL_2D, 5.0F, 0.01F);
+        camera2DRenderer.getJme3GL2Camera().setProperty("InterpolationByTPF", false);
+        stateManager.attach(camera2DRenderer);
+        
+        // auxiliary states
+        TimerAppState timerAppState = new TimerAppState();
+        stateManager.attach(timerAppState);
+        
+        InputHandlerAppState handlerAppState = new InputHandlerAppState();
+        stateManager.attach(handlerAppState);
+
+        // set the background color, a type of green.
+        viewPort.setBackgroundColor(new ColorRGBA(0.224f, 0.427f, 0.439f, 1.0f));
+    }
+
+    public AppSettings getSettings() {
+        return settings;
+    }
+}
 ```
 
 ***
