@@ -99,7 +99,7 @@ geom.addControl(animatedSprite);
 ...
 ```
 
-Finally add a physical form (Capsule).
+Finally add a physical shape (Capsule).
 
 ```java
 ....
