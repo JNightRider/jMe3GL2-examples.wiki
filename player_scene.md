@@ -316,4 +316,4 @@ public class GameSceneAppState extends AbstractScreen {
 
 ***
 
-[Back]() - [Next]()
+[Back](https://github.com/JNightRide/jMe3GL2-examples/wiki/project_setup) - [Next]()
