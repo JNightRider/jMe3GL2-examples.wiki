@@ -52,6 +52,18 @@ implementation name: 'jMe3GL2-core-2.5-SNAPSHOT'
 }
 ```
 
+## Organizing the project
+
+It is very important that the project has a defined structure (organized).
+
+For this game we will use 3 packages: `e.g.dodgethecreeps`, `e.g.dodgethecreeps.game` and `ande.g.dodgethecreeps.screen`.
+
+Downloaded resources are placed in the following folders:
+1. **Music and sounds**: -> resources/Sounds
+2. **Sprites**: -> resources/Textures
+3. **Font**: -> resources/Interface/Fonts
+4. **Icons (Desktop)**: -> resources/Interface/Icons
+
 ## Set up project (code)
 
 This game is designed for portrait mode, so we need to adjust the size of the game window.
@@ -87,18 +99,6 @@ try {
 } catch (IOException e) { }
 ...
 ```
-
-## Organizing the project
-
-It is very important that the project has a defined structure (organized).
-
-For this game we will use 3 packages: `e.g.dodgethecreeps`, `e.g.dodgethecreeps.game` and `ande.g.dodgethecreeps.screen`.
-
-Downloaded resources are placed in the following folders:
-1. **Music and sounds**: -> resources/Sounds
-2. **Sprites**: -> resources/Textures
-3. **Font**: -> resources/Interface/Fonts
-4. **Icons (Desktop)**: -> resources/Interface/Icons
 
 ## Game states
 
