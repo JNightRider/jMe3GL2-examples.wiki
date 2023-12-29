@@ -21,8 +21,23 @@ Now that you have your main class, create a new class `GameSceneAppState` for th
 ```java
 package e.g.dodgethecreeps.screen;
 ...
-public final class GameSceneAppState extends AbstractScreen {
-...
+public class GameSceneAppState extends AbstractScreen {
+    private Node rootNode;
+
+    @Override
+    protected void initialize(Application app) {
+        super.initialize(app);
+        Dodgethecreeps application = (Dodgethecreeps) app;
+
+        rootNode = new Node("MyRootNode");
+        application.getRootNode().attachChild(rootNode);
+    }
+
+    @Override
+    protected void onDisable() {
+        super.onDisable();
+        rootNode.detachAllChildren();
+    }
 }
 ```
 
