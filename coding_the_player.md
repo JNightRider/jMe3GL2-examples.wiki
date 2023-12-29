@@ -269,42 +269,7 @@ At the moment your code should look similar to the following:
 
 ```java
 package e.g.dodgethecreeps.game;
-
-import com.jme3.asset.AssetManager;
-import com.jme3.input.InputManager;
-import com.jme3.input.KeyInput;
-import com.jme3.input.controls.ActionListener;
-import com.jme3.input.controls.KeyTrigger;
-import com.jme3.material.Material;
-import com.jme3.renderer.Camera;
-import com.jme3.renderer.queue.RenderQueue;
-import com.jme3.scene.Geometry;
-import com.jme3.texture.Texture;
-
-import e.g.dodgethecreeps.Dodgethecreeps;
-import e.g.dodgethecreeps.screen.GameSceneAppState;
-
-import jme3gl2.physics.PhysicsSpace;
-import jme3gl2.physics.control.KinematicBody2D;
-import jme3gl2.physics.control.PhysicsBody2D;
-import jme3gl2.scene.control.AnimatedSprite;
-import jme3gl2.scene.shape.Sprite;
-import jme3gl2.utilities.GeometryUtilities;
-import jme3gl2.utilities.MaterialUtilities;
-import jme3gl2.utilities.TextureUtilities;
-
-import org.dyn4j.dynamics.BodyFixture;
-import org.dyn4j.dynamics.TimeStep;
-import org.dyn4j.dynamics.contact.ContactConstraint;
-import org.dyn4j.geometry.Interval;
-import org.dyn4j.geometry.MassType;
-import org.dyn4j.geometry.Vector2;
-import org.dyn4j.world.PhysicsWorld;
-import org.dyn4j.world.listener.StepListener;
-import org.dyn4j.world.listener.StepListenerAdapter;
-
-import java.util.List;
-
+...
 public class Player extends KinematicBody2D {
 
     public static final String MOVE_RIGHT = "move_right";
