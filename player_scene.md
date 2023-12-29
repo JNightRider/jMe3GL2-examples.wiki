@@ -157,7 +157,7 @@ player.setMass(MassType.NORMAL);
 ....
 ```
 
-## Player Class
+### Player Class
 
 Your player class must have the following.
 
