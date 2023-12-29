@@ -86,6 +86,8 @@ public static Player getNewInstancePlayer(Dodgethecreeps app) {
         
     Sprite sprite = new Sprite(1.5F, 1.5F);        
     Geometry geom = new Geometry("Player", sprite);
+    geom.setMaterial(mat);
+    geom.setQueueBucket(RenderQueue.Bucket.Transparent);
 
     Player player = new Player(app);
     geom.addControl(player);
