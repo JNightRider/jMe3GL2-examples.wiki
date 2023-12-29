@@ -99,6 +99,37 @@ geom.addControl(animatedSprite);
 ...
 ```
 
+### Filter - Dyn4j
+
+Din4j uses a filter system to apply physical body collisions.
+
+Create a new class in package `e.g.dodgethecreeps.game` as follows.
+
+```java
+package e.g.dodgethecreeps.game;
+...
+public final class LayerFilter implements Filter {
+    private final int layer;
+
+    public LayerFilter(int layer) {
+        this.layer = layer;
+    }
+
+    @Override
+    public boolean isAllowed(Filter filter) {
+        if (filter instanceof LayerFilter) {
+            if (this.layer == ((LayerFilter) filter).layer) {
+                return false;
+            }
+        }
+        return true;
+    }
+}
+```
+This filter applies collisions if the layers are equal, otherwise the physical bodies do not collide.
+
+### Shape
+
 Finally add a physical shape (Capsule).
 
 ```java
