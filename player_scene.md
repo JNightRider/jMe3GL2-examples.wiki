@@ -309,7 +309,6 @@ public class GameSceneAppState extends AbstractScreen {
         if (world != null) {
             world.removeAllBodies();
         }
-
         rootNode.detachAllChildren();
     }
 }
