@@ -218,6 +218,40 @@ public final class Player extends KinematicBody2D {
 }
 ```
 
+## Show player on scene
+
+### Setting `GameSceneAppState` status
+
+- Create the following properties in this state:
+```java
+private Dyn4jAppState<PhysicsBody2D> dyn4jAppState;
+private TimerAppState timerAppState;
+private Player player;
+```
+
+- Initialize the following properties:
+```java
+@Override
+protected void initialize(Application app) {
+    ....        
+    dyn4jAppState = getState(Dyn4jAppState.class);
+    timerAppState = getState(TimerAppState.class);
+    ...
+}
+```
+- Show the player
+```java
+@Override
+protected void onEnable() {
+    super.onEnable();
+    player = Player.getNewInstancePlayer((Dodgethecreeps) getApplication());
+    player.translate(0, -1.5);
+
+    dyn4jAppState.getPhysicsSpace().addBody(player);
+    rootNode.attachChild(player.getJmeObject());
+}
+```
+
 ***
 
 [Back]() - [Next]()
