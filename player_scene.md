@@ -73,7 +73,7 @@ public static Player getNewInstancePlayer(Dodgethecreeps app) {
     Geometry geom = new Geometry("Player", sprite);
 
     Player player = new Player(app);
-    geom.addControl(animatedSprite);
+    geom.addControl(player);
     return player;
 }
 ```
