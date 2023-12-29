@@ -119,9 +119,6 @@ stateManager.attach(camera2DRenderer);
 // auxiliary states
 TimerAppState timerAppState = new TimerAppState();
 stateManager.attach(timerAppState);
-      
-InputHandlerAppState handlerAppState = new InputHandlerAppState();
-stateManager.attach(handlerAppState);
 ```
 
 For now activate the physics engine debugger, this is useful when we want to see what shapes physical bodies have.
