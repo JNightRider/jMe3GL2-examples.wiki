@@ -292,6 +292,12 @@ public class GameSceneAppState extends AbstractScreen {
     @Override
     protected void onDisable() {
         super.onDisable();
+        World<PhysicsBody2D> world = dyn4jAppState.getPhysicsSpace().getPhysicsWorld();
+        if (world != null) {
+            world.removeAllBodies();
+        }
+
+        rootNode.detachAllChildren();
         rootNode.detachAllChildren();
     }
 }
