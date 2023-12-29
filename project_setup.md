@@ -48,6 +48,7 @@ implementation 'org.dyn4j:dyn4j:5.0.1'
 
 // local
 implementation name: 'jMe3GL2-core-2.5-SNAPSHOT'
+implementation name: 'jMe3HUDL-1.0-SNAPSHOT'
 ...
 }
 ```
