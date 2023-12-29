@@ -254,6 +254,19 @@ protected void onEnable() {
 }
 ```
 
+- Disabling this state releases all physical bodies of the dyn4j engine.
+```java
+@Override
+protected void onDisable() {
+    ...
+    World<PhysicsBody2D> world = dyn4jAppState.getPhysicsSpace().getPhysicsWorld();
+    if (world != null) {
+        world.removeAllBodies();
+    }
+    ...
+}
+```
+
 ### Code
 
 At the moment your code should look similar to the following:
@@ -297,7 +310,6 @@ public class GameSceneAppState extends AbstractScreen {
             world.removeAllBodies();
         }
 
-        rootNode.detachAllChildren();
         rootNode.detachAllChildren();
     }
 }
