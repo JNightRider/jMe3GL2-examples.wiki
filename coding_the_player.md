@@ -277,7 +277,6 @@ public class Player extends KinematicBody2D {
     public static final String MOVE_UP    = "move_up";
     public static final String MOVE_DOWN  = "move_down";
 
-
     private Dodgethecreeps app;
     private double speed = 4.0;
     private Camera cam;
@@ -345,23 +344,6 @@ public class Player extends KinematicBody2D {
         physicsSpace.getPhysicsWorld().addStepListener(_on_Step_Listener);
     }
 
-    private void queueFree() {
-        if (spatial.removeFromParent()) {
-            physicsSpace.getPhysicsWorld().removeStepListener(_on_Step_Listener);
-            physicsSpace.getPhysicsWorld().removeBody(this);
-
-            InputManager inputManager = app.getInputManager();
-            if (inputManager.hasMapping(MOVE_DOWN)) {
-                inputManager.deleteMapping(MOVE_DOWN);
-                inputManager.deleteMapping(MOVE_LEFT);
-                inputManager.deleteMapping(MOVE_RIGHT);
-                inputManager.deleteMapping(MOVE_UP);
-            }
-            inputManager.removeListener(_on_Action_Listener);
-            app.getStateManager().getState(GameSceneAppState.class).gameOver();
-        }
-    }
-
     protected void physicsProcess(float delta) {
         Vector2 velocity = new Vector2(0, 0);
         if ( right ) {
@@ -402,6 +384,23 @@ public class Player extends KinematicBody2D {
         } else if ( velocity.y != 0 ) {
             spatial.getControl(AnimatedSprite.class).playAnimation("up", 0.15f);
             sprite.flipV(velocity.y < 0);
+        }
+    }
+
+    private void queueFree() {
+        if (spatial.removeFromParent()) {
+            physicsSpace.getPhysicsWorld().removeStepListener(_on_Step_Listener);
+            physicsSpace.getPhysicsWorld().removeBody(this);
+
+            InputManager inputManager = app.getInputManager();
+            if (inputManager.hasMapping(MOVE_DOWN)) {
+                inputManager.deleteMapping(MOVE_DOWN);
+                inputManager.deleteMapping(MOVE_LEFT);
+                inputManager.deleteMapping(MOVE_RIGHT);
+                inputManager.deleteMapping(MOVE_UP);
+            }
+            inputManager.removeListener(_on_Action_Listener);
+            app.getStateManager().getState(GameSceneAppState.class).gameOver();
         }
     }
 
