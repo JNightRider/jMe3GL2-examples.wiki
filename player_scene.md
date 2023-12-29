@@ -222,7 +222,7 @@ public final class Player extends KinematicBody2D {
 
 ## Show player on scene
 
-### Setting `GameSceneAppState` status
+ Setting `GameSceneAppState` status
 
 - Create the following properties in this state:
 ```java
@@ -251,6 +251,49 @@ protected void onEnable() {
 
     dyn4jAppState.getPhysicsSpace().addBody(player);
     rootNode.attachChild(player.getJmeObject());
+}
+```
+
+### Code
+
+At the moment your code should look similar to the following:
+```java
+package e.g.dodgethecreeps.screen;
+...
+public class GameSceneAppState extends AbstractScreen {
+
+    private Dyn4jAppState<PhysicsBody2D> dyn4jAppState;
+    private TimerAppState timerAppState;
+    private Player player;
+    private Node rootNode;
+
+    @Override
+    protected void initialize(Application app) {
+        super.initialize(app);
+        Dodgethecreeps application = (Dodgethecreeps) app;
+
+        rootNode = new Node("MyRootNode");
+        application.getRootNode().attachChild(rootNode);
+
+        dyn4jAppState = getState(Dyn4jAppState.class);
+        timerAppState = getState(TimerAppState.class);
+    }
+
+    @Override
+    protected void onEnable() {
+        super.onEnable();
+        player = Player.getNewInstancePlayer((Dodgethecreeps) getApplication());
+        player.translate(0, -1.5);
+
+        dyn4jAppState.getPhysicsSpace().addBody(player);
+        rootNode.attachChild(player.getJmeObject());
+    }
+
+    @Override
+    protected void onDisable() {
+        super.onDisable();
+        rootNode.detachAllChildren();
+    }
 }
 ```
 
