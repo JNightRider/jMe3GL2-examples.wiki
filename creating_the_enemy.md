@@ -170,7 +170,7 @@ spatial.getControl(AnimatedSprite.class).addSpriteAnimationChangeListener((body,
 ...
 ```
 
-> Setting a `BodyFixture` as a sensor causes the physical form to be disabled, but not the body.
+> Setting a `BodyFixture` as a sensor causes the physical shape to be disabled, but not the body.
 
 - Activate the previously selected animation.
 
