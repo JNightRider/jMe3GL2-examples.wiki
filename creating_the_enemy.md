@@ -170,6 +170,8 @@ spatial.getControl(AnimatedSprite.class).addSpriteAnimationChangeListener((body,
 ...
 ```
 
+> Setting a `BodyFixture` as a sensor causes the physical form to be disabled, but not the body.
+
 - Activate the previously selected animation.
 
 ```java
@@ -335,3 +337,7 @@ public class Mob extends RigidBody2D  {
     }
 }
 ```
+
+***
+
+[Back](https://github.com/JNightRide/jMe3GL2-examples/wiki/coding_the_player) -  [Next]()
