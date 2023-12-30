@@ -48,3 +48,290 @@ Define a mass for this new physical body. It will not be affected by the physics
 mob.setMass(MassType.FIXED_LINEAR_VELOCITY);
 ...
 ```
+
+Set up the AnimatedSprite like you did for the **player**. This time, we have 3 animations: **fly**, **swim**, and **walk**.
+```java
+...
+AnimatedSprite as = new AnimatedSprite();
+as.addAnimation("fly", new Texture[] {
+        TextureUtilities.getTextureFromClassPath(assetManager, "Textures/enemyFlyingAlt_1.png"),
+        TextureUtilities.getTextureFromClassPath(assetManager, "Textures/enemyFlyingAlt_2.png")
+});
+as.addAnimation("swim", new Texture[] {
+        TextureUtilities.getTextureFromClassPath(assetManager, "Textures/enemySwimming_1.png"),
+        TextureUtilities.getTextureFromClassPath(assetManager, "Textures/enemySwimming_2.png")
+});
+as.addAnimation("walk", new Texture[] {
+        TextureUtilities.getTextureFromClassPath(assetManager, "Textures/enemyWalking_1.png"),
+        TextureUtilities.getTextureFromClassPath(assetManager, "Textures/enemyWalking_2.png")
+});
+as.setSpeed(0.60F);
+...
+```
+### Shape
+
+For enemies, their bodies (Sprite) are very irregular; Therefore we have to create custom physical shapes. When the enemy has the "fly" animation, create a shape formed with 2 colliders. The others are simply a capsule.
+
+- Create the variables to manage the physical forms of the body:
+```java
+...
+/** Map with physical shapes. */
+private final IntMap<List<BodyFixture>> bodyFixtures = new IntMap<>();
+    
+/** Index-animation. */
+private int oldIndex;
+...
+```
+
+- Create the following methods to handle physical shapes:
+```java
+...
+private void addMapBodyFixture(int key, BodyFixture bf) {
+    List<BodyFixture> bfs = this.bodyFixtures.get(key);
+    if (bfs == null) {
+        bfs = new ArrayList<>();
+        this.bodyFixtures.put(key, bfs);
+    }
+    bfs.add(bf);
+    addFixture(bf);
+}
+
+private void setMapBodyFixture(int key, boolean sensor) {
+    List<BodyFixture> bfs = this.bodyFixtures.get(key);
+    if (bfs == null) {
+        return;
+    }
+    for (final BodyFixture bf : bfs) {
+        bf.setSensor(sensor);
+    }
+}
+...
+```
+
+In method "ready":
+
+- Select a random animation
+```java
+...
+String[] names = spatial.getControl(AnimatedSprite.class).getAnimations().toArray(new String[3]);
+int rand = (int) (Math.random() * names.length);
+if (rand >= names.length) {
+    rand = names.length - 1;
+}
+...
+```
+
+- Generate body shapes:
+```java
+...
+BodyFixture bf_def;
+if ("fly".equals(names[rand])) {
+    //------------------------------------------------------------------
+    bf_def = new BodyFixture(GeometryUtilities.createCircle(0.5));
+    bf_def.setFilter(new LayerFilter(1));
+    addMapBodyFixture(0, bf_def);
+    //------------------------------------------------------------------
+
+
+    //------------------------------------------------------------------
+    bf_def = new BodyFixture(GeometryUtilities.createCircle(0.3));
+    bf_def.setFilter(new LayerFilter(1));
+    bf_def.setSensor(true);
+    addMapBodyFixture(1, bf_def);
+
+    Capsule capsule = GeometryUtilities.createCapsule(0.1, 1.5);
+    capsule.translate(-0.2, 0);
+
+    bf_def = new BodyFixture(capsule);
+    bf_def.setFilter(new LayerFilter(1));
+    bf_def.setSensor(true);
+    addMapBodyFixture(1, bf_def);
+    //------------------------------------------------------------------
+} else {
+    bf_def = new BodyFixture(GeometryUtilities.createCapsule(1, 0.8));
+    bf_def.setFilter(new LayerFilter(1));
+    addMapBodyFixture(0, bf_def);
+}
+...
+```
+
+The "**fly**" animation has 3 physical forms for the enemy body, the first is independent; The last ones (2 and 3) work together.
+
+To control which type of collider is activated, an animation change detector is used.
+
+Place the following code inside "`if ('fly')`":
+```java
+...
+spatial.getControl(AnimatedSprite.class).addSpriteAnimationChangeListener((body, index) -> {
+        setMapBodyFixture(oldIndex, true);
+        setMapBodyFixture(index, false);
+        oldIndex = index;
+});
+...
+```
+
+- Activate the previously selected animation.
+
+```java
+...
+spatial.getControl(AnimatedSprite.class).playAnimation(names[oldIndex = rand], 0.15F);
+...
+```
+
+The last piece is to make the mobs delete themselves when they leave the screen. In method `physicsProcess()`:
+
+```java
+Vector2 pos = getTransform().getTranslation();
+double x = pos.x, y = pos.y;
+        
+if (x < (cam.getFrustumLeft() - 1) 
+        || x > (cam.getFrustumRight() + 1)) {
+            
+    physicsSpace.removeBody(this);
+    spatial.removeFromParent();
+} else if (y < (cam.getFrustumBottom() - 1) 
+                || y > (cam.getFrustumTop() + 1)) {
+            
+    physicsSpace.removeBody(this);
+    spatial.removeFromParent();
+}
+```
+
+## Code
+
+At the moment your code should look similar to the following:
+
+```java
+package e.g.dodgethecreeps.game;
+...
+public class Mob extends RigidBody2D  {
+
+    private final Camera cam;
+
+    private final IntMap<List<BodyFixture>> bodyFixtures = new IntMap<>();
+    private int oldIndex;
+
+    public Mob(Camera cam) {
+        this.cam = cam;
+    }
+
+    @Override
+    protected void ready() {
+        String[] names = spatial.getControl(AnimatedSprite.class).getAnimations().toArray(new String[3]);
+        int rand = (int) (Math.random() * names.length);
+        if (rand >= names.length) {
+            rand = names.length - 1;
+        }
+
+        BodyFixture bf_def;
+        if ("fly".equals(names[rand])) {
+            //------------------------------------------------------------------
+            bf_def = new BodyFixture(GeometryUtilities.createCircle(0.5));
+            bf_def.setFilter(new LayerFilter(1));
+            addMapBodyFixture(0, bf_def);
+            //------------------------------------------------------------------
+
+
+            //------------------------------------------------------------------
+            bf_def = new BodyFixture(GeometryUtilities.createCircle(0.3));
+            bf_def.setFilter(new LayerFilter(1));
+            bf_def.setSensor(true);
+            addMapBodyFixture(1, bf_def);
+
+            Capsule capsule = GeometryUtilities.createCapsule(0.1, 1.5);
+            capsule.translate(-0.2, 0);
+
+            bf_def = new BodyFixture(capsule);
+            bf_def.setFilter(new LayerFilter(1));
+            bf_def.setSensor(true);
+            addMapBodyFixture(1, bf_def);
+            //------------------------------------------------------------------
+
+            spatial.getControl(AnimatedSprite.class).addSpriteAnimationChangeListener((body, index) -> {
+                setMapBodyFixture(oldIndex, true);
+                setMapBodyFixture(index, false);
+                oldIndex = index;
+            });
+        } else {
+            bf_def = new BodyFixture(GeometryUtilities.createCapsule(1, 0.8));
+            bf_def.setFilter(new LayerFilter(1));
+            addMapBodyFixture(0, bf_def);
+        }
+
+        spatial.getControl(AnimatedSprite.class).playAnimation(names[oldIndex = rand], 0.15F);
+    }
+
+    @Override
+    protected void physicsProcess(float delta) {
+        Vector2 pos = getTransform().getTranslation();
+        double x = pos.x, y = pos.y;
+
+        if (x < (cam.getFrustumLeft() - 1)
+                || x > (cam.getFrustumRight() + 1)) {
+
+            physicsSpace.removeBody(this);
+            spatial.removeFromParent();
+        } else if (y < (cam.getFrustumBottom() - 1)
+                    || y > (cam.getFrustumTop() + 1)) {
+
+            physicsSpace.removeBody(this);
+            spatial.removeFromParent();
+        }
+    }
+
+    private void addMapBodyFixture(int key, BodyFixture bf) {
+        List<BodyFixture> bfs = this.bodyFixtures.get(key);
+        if (bfs == null) {
+            bfs = new ArrayList<>();
+            this.bodyFixtures.put(key, bfs);
+        }
+        bfs.add(bf);
+        addFixture(bf);
+    }
+
+    private void setMapBodyFixture(int key, boolean sensor) {
+        List<BodyFixture> bfs = this.bodyFixtures.get(key);
+        if (bfs == null) {
+            return;
+        }
+        for (final BodyFixture bf : bfs) {
+            bf.setSensor(sensor);
+        }
+    }
+
+    public static Mob getNewInstanceMob(Dodgethecreeps app) {
+        AssetManager assetManager = app.getAssetManager();
+        Material mat = MaterialUtilities.getUnshadedMaterialFromClassPath(assetManager, "Textures/enemyFlyingAlt_1.png");
+        mat.setFloat("AlphaDiscardThreshold", 0.0F);
+
+        Sprite sprite = new Sprite(1.5F, 1.5F);
+        Geometry geom = new Geometry("Mob", sprite);
+
+        // Add the following animations.
+        AnimatedSprite as = new AnimatedSprite();
+        as.addAnimation("fly", new Texture[] {
+                TextureUtilities.getTextureFromClassPath(assetManager, "Textures/enemyFlyingAlt_1.png"),
+                TextureUtilities.getTextureFromClassPath(assetManager, "Textures/enemyFlyingAlt_2.png")
+        });
+        as.addAnimation("swim", new Texture[] {
+                TextureUtilities.getTextureFromClassPath(assetManager, "Textures/enemySwimming_1.png"),
+                TextureUtilities.getTextureFromClassPath(assetManager, "Textures/enemySwimming_2.png")
+        });
+        as.addAnimation("walk", new Texture[] {
+                TextureUtilities.getTextureFromClassPath(assetManager, "Textures/enemyWalking_1.png"),
+                TextureUtilities.getTextureFromClassPath(assetManager, "Textures/enemyWalking_2.png")
+        });
+        as.setSpeed(0.60F);
+
+        geom.setMaterial(mat);
+        geom.setQueueBucket(RenderQueue.Bucket.Transparent);
+
+        Mob mob = new Mob(app.getCamera());
+        mob.setMass(MassType.FIXED_LINEAR_VELOCITY);
+
+        geom.addControl(as);
+        geom.addControl(mob);
+        return mob;
+    }
+}
+```
