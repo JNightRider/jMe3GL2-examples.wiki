@@ -47,8 +47,6 @@ Create a new class `MobSpawnLocation` in package `e.g.dodgethecreeps.game`.
 ```java
 package e.g.dodgethecreeps.game;
 ...
-import org.dyn4j.geometry.Vector2;
-
 public final class MobSpawnLocation {
 
     class Line {
@@ -230,8 +228,6 @@ At the moment your code should look similar to the following:
 ```java
 package e.g.dodgethecreeps.screen;
 ...
-import java.util.concurrent.ThreadLocalRandom;
-
 public class GameSceneAppState extends AbstractScreen {
 
     private Dyn4jAppState<PhysicsBody2D> dyn4jAppState;
