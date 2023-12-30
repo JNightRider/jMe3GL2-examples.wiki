@@ -273,6 +273,7 @@ public class GameSceneAppState extends AbstractScreen {
         mobSpawnLocation.add(new Vector2(cam.getFrustumLeft(), cam.getFrustumBottom()),
                              new Vector2(cam.getFrustumLeft(), cam.getFrustumTop()));
     }
+
     private final TimerTask _on_MobTimer_timeout = () -> {
         Mob mob = Mob.getNewInstanceMob((Dodgethecreeps) getApplication());
 
