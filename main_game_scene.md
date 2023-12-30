@@ -180,6 +180,7 @@ private final TimerTask _on_StartTimer_timeou = () -> {
 ```java
 private final TimerTask _on_ScoreTimer_timeout = () -> {
     score += 1;
+    scoreTimer.reset();
 };
 ```
 
@@ -296,6 +297,7 @@ public class GameSceneAppState extends AbstractScreen {
 
     private final TimerTask _on_ScoreTimer_timeout = () -> {
         score += 1;
+        scoreTimer.reset();
     };
 
     private final TimerTask _on_StartTimer_timeou = () -> {
