@@ -340,4 +340,4 @@ public class Mob extends RigidBody2D  {
 
 ***
 
-[Back](https://github.com/JNightRide/jMe3GL2-examples/wiki/coding_the_player) -  [Next](https://github.com/JNightRide/jMe3GL2-examples/wiki/main_game_scene)
+[Previous](https://github.com/JNightRide/jMe3GL2-examples/wiki/coding_the_player) -  [Next](https://github.com/JNightRide/jMe3GL2-examples/wiki/main_game_scene)
