@@ -27,8 +27,7 @@ Enter the official '[initializer](https://jmonkeyengine.org/start/)' page offere
 
 Download the libraries and add them as a local dependency:
 - [jMe3GL2](https://github.com/JNightRide/jMe3GL2/releases/tag/v2.5.0)
-- [jMe3HUDL]()
-
+- [jMe3HUDL](https://github.com/JNightRide/jMe3HUDL/releases/tag/v1.0.0)
 
 ### Repositories
 
