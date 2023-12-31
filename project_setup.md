@@ -277,4 +277,4 @@ public class Dodgethecreeps extends SimpleApplication {
 ```
 
 ***
-[Back](https://github.com/JNightRide/jMe3GL2-examples/wiki) - [Next](https://github.com/JNightRide/jMe3GL2-examples/wiki/player_scene)
+[Previous](https://github.com/JNightRide/jMe3GL2-examples/wiki) - [Next](https://github.com/JNightRide/jMe3GL2-examples/wiki/player_scene)
