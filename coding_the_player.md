@@ -444,4 +444,4 @@ public class Player extends KinematicBody2D {
 ```
 
 ***
-[Back](https://github.com/JNightRide/jMe3GL2-examples/wiki/player_scene) - [Next](https://github.com/JNightRide/jMe3GL2-examples/wiki/creating_the_enemy)
+[Previous](https://github.com/JNightRide/jMe3GL2-examples/wiki/player_scene) - [Next](https://github.com/JNightRide/jMe3GL2-examples/wiki/creating_the_enemy)
