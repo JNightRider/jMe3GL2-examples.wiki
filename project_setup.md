@@ -65,6 +65,9 @@ Downloaded resources are placed in the following folders:
 3. **Font**: -> resources/Interface/Fonts
 4. **Icons (Desktop)**: -> resources/Interface/Icons
 
+<img src="https://github.com/JNightRide/jMe3GL2-examples/blob/master/wiki_resource/pro_dir_01.png" height="550" />
+<img src="https://github.com/JNightRide/jMe3GL2-examples/blob/master/wiki_resource/pro_dir_02.png" height="550" />
+
 ## Set up project (code)
 
 This game is designed for portrait mode, so we need to adjust the size of the game window.
