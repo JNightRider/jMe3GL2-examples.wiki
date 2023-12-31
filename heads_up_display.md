@@ -370,4 +370,4 @@ public class GameSceneAppState extends AbstractScreen {
 The game is almost over at this point. In the next and final part, we'll polish it up a bit with looped music.
 
 ***
-[Previous](https://github.com/JNightRide/jMe3GL2-examples/wiki/creating_the_enemy) - [Next]()
+[Previous](https://github.com/JNightRide/jMe3GL2-examples/wiki/creating_the_enemy) - [Next](https://github.com/JNightRide/jMe3GL2-examples/wiki/finishing%E2%80%90up)
