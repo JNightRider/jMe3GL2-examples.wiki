@@ -19,7 +19,7 @@ This step-by-step tutorial is intended for beginners who followed the complete G
 
 We prepared some game assets you'll need to download so we can jump straight to the code. You can download them by clicking the link below.
 
-[assets - dodge_the_creeps]()
+[assets - dodge_the_creeps](https://github.com/JNightRide/jMe3GL2-examples/releases/tag/v1.0.0)
 
 
 ***
