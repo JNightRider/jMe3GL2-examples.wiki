@@ -23,7 +23,12 @@ Enter the official '[initializer](https://jmonkeyengine.org/start/)' page offere
 
 ## Gradle
 
-Download jMe3GL2 and add it as a local dependency.
+### Libraries
+
+Download the libraries and add them as a local dependency:
+- [jMe3GL2](https://github.com/JNightRide/jMe3GL2/releases/tag/v2.5.0)
+- [jMe3HUDL]()
+
 
 ### Repositories
 
@@ -40,7 +45,7 @@ repositories {
 
 ### Dependencies
 
-Don't forget to add the dependencies: **jMe3GL2** and **Dyn4j** (_jMe3GL2_ does not include it as an API)
+Don't forget to add the dependencies: **jMe3GL2**, **jMe3HUDL** and **Dyn4j** (_jMe3GL2_ does not include it as an API)
 ```gradle
 dependencies {
 ...
