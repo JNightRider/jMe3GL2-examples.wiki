@@ -118,7 +118,7 @@ geom.addControl(animatedSprite);
 
 ### Filter - Dyn4j
 
-Din4j uses a filter system to apply physical body collisions.
+Dyn4j uses a filter system to apply physical body collisions.
 
 Create a new class in package `e.g.dodgethecreeps.game` as follows.
 
