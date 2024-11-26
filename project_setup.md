@@ -51,7 +51,9 @@ dependencies {
 implementation 'org.dyn4j:dyn4j:5.0.1'
 
 // local
-implementation name: 'jMe3GL2-core-2.5-SNAPSHOT'
+implementation name: 'jMe3GL2-core-3.0.0'
+implementation name: 'jMe3GL2-jawt-3.0.0'
+implementation name: 'jMe3GL2-plugins-3.0.0'
 implementation name: 'jMe3HUDL-1.0-SNAPSHOT'
 ...
 }
@@ -115,14 +117,13 @@ For this game, we initialize the **jMe3GL2** library as follows.
 ```java
 // The physical state is initialized.
 Dyn4jAppState<PhysicsBody2D> dyn4jAppState = new Dyn4jAppState<>(ThreadingType.PARALLEL);
-dyn4jAppState.setDebug(true);
+dyn4jAppState.setDebugEnabled(true);
 stateManager.attach(dyn4jAppState);
-      
+        
 // Set the camera to 2D, with a distance of 5 units.
-Camera2DRenderer camera2DRenderer = new Camera2DRenderer(Camera2DRenderer.GLRendererType.GL_2D, 5.0F, 0.01F);
-camera2DRenderer.getJme3GL2Camera().setProperty("InterpolationByTPF", false);
+Camera2DRenderer camera2DRenderer = new Camera2DRenderer(Camera2DRenderer.GLRendererType.GLX_25D, 5.0F, 0.01F);
 stateManager.attach(camera2DRenderer);
-     
+        
 // auxiliary states
 TimerAppState timerAppState = new TimerAppState();
 stateManager.attach(timerAppState);
@@ -131,7 +132,7 @@ stateManager.attach(timerAppState);
 For now activate the physics engine debugger, this is useful when we want to see what shapes physical bodies have.
 ```java
 ...
-dyn4jAppState.setDebug(bool);
+dyn4jAppState.setDebugEnabled(boolean);
 ...
 ```
 
@@ -210,17 +211,20 @@ import com.jme3.system.AppSettings;
 import com.jme3.system.JmeSystem;
 import com.simsilica.lemur.GuiGlobals;
 
+import e.g.dodgethecreeps.screen.MainSceneAppState;
+import e.g.dodgethecreeps.screen.GameSceneAppState;
+
 import java.awt.Image;
 import java.io.IOException;
 import javax.imageio.ImageIO;
 
-import jme3gl2.physics.Dyn4jAppState;
-import jme3gl2.physics.ThreadingType;
-import jme3gl2.physics.control.PhysicsBody2D;
-import jme3gl2.renderer.Camera2DRenderer;
-import jme3gl2.util.TimerAppState;
+import org.je3gl.physics.Dyn4jAppState;
+import org.je3gl.physics.ThreadingType;
+import org.je3gl.physics.control.PhysicsBody2D;
+import org.je3gl.renderer.Camera2DRenderer;
+import org.je3gl.util.TimerAppState;
 
-public class Dodgethecreeps extends SimpleApplication {
+public final class Dodgethecreeps extends SimpleApplication {
 
     public static void main(String[] args) {
         Dodgethecreeps app = new Dodgethecreeps();
@@ -250,7 +254,10 @@ public class Dodgethecreeps extends SimpleApplication {
     }
 
     @Override
-    public void simpleInitApp() {        
+    public void simpleInitApp() {
+        setDisplayFps(false);
+        setDisplayStatView(false);
+        
         // Initialize the globals access so that the default
         // components can find what they need.
         GuiGlobals.initialize(this);
@@ -261,18 +268,23 @@ public class Dodgethecreeps extends SimpleApplication {
         
         // The physical state is initialized.
         Dyn4jAppState<PhysicsBody2D> dyn4jAppState = new Dyn4jAppState<>(ThreadingType.PARALLEL);
-        dyn4jAppState.setDebug(false);
+        dyn4jAppState.setDebugEnabled(true);
         stateManager.attach(dyn4jAppState);
         
         // Set the camera to 2D, with a distance of 5 units.
-        Camera2DRenderer camera2DRenderer = new Camera2DRenderer(Camera2DRenderer.GLRendererType.GL_2D, 5.0F, 0.01F);
-        camera2DRenderer.getJme3GL2Camera().setProperty("InterpolationByTPF", false);
+        Camera2DRenderer camera2DRenderer = new Camera2DRenderer(Camera2DRenderer.GLRendererType.GLX_25D, 5.0F, 0.01F);
         stateManager.attach(camera2DRenderer);
         
         // auxiliary states
         TimerAppState timerAppState = new TimerAppState();
         stateManager.attach(timerAppState);
-
+        
+        // scene states; where the game is managed
+        MainSceneAppState sceneAppState = new MainSceneAppState();
+        GameSceneAppState gameAppState  = new GameSceneAppState();
+        stateManager.attach(sceneAppState);
+        stateManager.attach(gameAppState);
+        
         // set the background color, a type of green.
         viewPort.setBackgroundColor(new ColorRGBA(0.224f, 0.427f, 0.439f, 1.0f));
     }
@@ -281,6 +293,7 @@ public class Dodgethecreeps extends SimpleApplication {
         return settings;
     }
 }
+
 ```
 
 ***
