@@ -139,14 +139,14 @@ if ( up ) {
         
 if (velocity.getMagnitude() > 0) {
     velocity = velocity.getNormalized().multiply(speed);
-    spatial.getControl(AnimatedSprite.class).setEnabled(true);
+    spatial.getControl(AnimatedSprite2D.class).setEnabled(true);
 } else {
-    spatial.getControl(AnimatedSprite.class).setEnabled(false);
+    spatial.getControl(AnimatedSprite2D.class).setEnabled(false);
 }
 ....
 ```
 
-We also check whether the player is moving so we can call `setEnabled(true)` or `setEnabled(true)` on the `AnimatedSprite`. This enables or enables the current animation.
+We also check whether the player is moving so we can call `setEnabled(true)` or `setEnabled(true)` on the `AnimatedSprite2D`. This enables or enables the current animation.
 
 Now that we have a movement direction, we can update the player's position. We can also use `Interval.clamp()` to prevent it from leaving the screen. Clamping a value means restricting it to a given range. Add the following to the bottom of the `physicsProcess` function
 
@@ -180,12 +180,12 @@ This animation should be flipped horizontally using the `flipH()` property for l
 ...
 Sprite sprite = (Sprite) ((Geometry) spatial).getMesh();
 if ( velocity.x != 0 ) {
-    spatial.getControl(AnimatedSprite.class).playAnimation("walk", 0.15f);            
+    spatial.getControl(AnimatedSprite2D.class).playAnimation("walk", 0.15f);            
     sprite.flipV(false);
             
     sprite.flipH(velocity.x < 0);
 } else if ( velocity.y != 0 ) {
-    spatial.getControl(AnimatedSprite.class).playAnimation("up", 0.15f);
+    spatial.getControl(AnimatedSprite2D.class).playAnimation("up", 0.15f);
     sprite.flipV(velocity.y < 0);
 }
 ...
@@ -214,14 +214,27 @@ private final StepListener<PhysicsBody2D> _on_Step_Listener = new StepListenerAd
 ...
 ```
 
-When player enters a scene node, it registers the new listener contact, override method 'setPhysicsSpace()'
+When player enters a scene node, it registers the new listener contact.
 ```java
 ...
-@Override
-public void setPhysicsSpace(PhysicsSpace<PhysicsBody2D> physicsSpace) {
-    super.setPhysicsSpace(physicsSpace);
-    physicsSpace.getPhysicsWorld().addStepListener(_on_Step_Listener);
-}
+private final SpaceListener<PhysicsBody2D> _on_Space_Listener = new SpaceListener<PhysicsBody2D>() {
+    @Override
+    public void spaceAttached(PhysicsSpace<PhysicsBody2D> physicsSpace) {
+        physicsSpace.addStepListener(_on_Step_Listener);
+    }
+
+    @Override
+    public void spaceDetached(PhysicsSpace<PhysicsBody2D> physicsSpace) {
+        physicsSpace.removeStepListener(_on_Step_Listener);
+    }
+};
+...
+```
+
+in `ready()` method register it safely.
+```java
+...
+addSpaceListener(_on_Space_Listener);
 ...
 ```
 
@@ -231,8 +244,8 @@ Now that almost everything is prepared, create a method that can release resourc
 ...
 private void queueFree() {
     if (spatial.removeFromParent()) {
-        physicsSpace.getPhysicsWorld().removeStepListener(_on_Step_Listener);
-        physicsSpace.getPhysicsWorld().removeBody(this);
+        physicsSpace.removeStepListener(_on_Step_Listener);
+        physicsSpace.removeBody(this);
 
         InputManager inputManager = app.getInputManager();
         if (inputManager.hasMapping(MOVE_DOWN)) {
@@ -270,7 +283,7 @@ At the moment your code should look similar to the following:
 ```java
 package e.g.dodgethecreeps.game;
 ...
-public class Player extends KinematicBody2D {
+public final class Player extends KinematicBody2D {
 
     public static final String MOVE_RIGHT = "move_right";
     public static final String MOVE_LEFT  = "move_left";
@@ -286,9 +299,9 @@ public class Player extends KinematicBody2D {
      * on the key pressed.
      */
     private boolean right,
-                    left,
-                    up,
-                    down;
+            left,
+            up,
+            down;
 
     public Player(Dodgethecreeps app) {
         this.cam = app.getCamera();
@@ -321,9 +334,20 @@ public class Player extends KinematicBody2D {
             List<ContactConstraint<PhysicsBody2D>> contacts = world.getContacts(Player.this);
             for (final ContactConstraint<PhysicsBody2D> cc : contacts) {
                 PhysicsBody2D otherBody = cc.getOtherBody(Player.this);
-
-
+                /* collision */
             }
+        }
+    };
+
+    private final SpaceListener<PhysicsBody2D> _on_Space_Listener = new SpaceListener<PhysicsBody2D>() {
+        @Override
+        public void spaceAttached(PhysicsSpace<PhysicsBody2D> physicsSpace) {
+            physicsSpace.addStepListener(_on_Step_Listener);
+        }
+
+        @Override
+        public void spaceDetached(PhysicsSpace<PhysicsBody2D> physicsSpace) {
+            physicsSpace.removeStepListener(_on_Step_Listener);
         }
     };
 
@@ -333,15 +357,12 @@ public class Player extends KinematicBody2D {
         inputManager.addMapping(Player.MOVE_UP,     new KeyTrigger(KeyInput.KEY_UP));
         inputManager.addMapping(Player.MOVE_LEFT,   new KeyTrigger(KeyInput.KEY_LEFT));
         inputManager.addMapping(Player.MOVE_RIGHT,  new KeyTrigger(KeyInput.KEY_RIGHT));
+
         inputManager.addListener(_on_Action_Listener, new String[] {
                 Player.MOVE_DOWN, Player.MOVE_LEFT, Player.MOVE_RIGHT, Player.MOVE_UP
         });
-    }
 
-    @Override
-    public void setPhysicsSpace(PhysicsSpace<PhysicsBody2D> physicsSpace) {
-        super.setPhysicsSpace(physicsSpace);
-        physicsSpace.getPhysicsWorld().addStepListener(_on_Step_Listener);
+        addSpaceListener(_on_Space_Listener);
     }
 
     protected void physicsProcess(float delta) {
@@ -361,9 +382,9 @@ public class Player extends KinematicBody2D {
 
         if (velocity.getMagnitude() > 0) {
             velocity = velocity.getNormalized().multiply(speed);
-            spatial.getControl(AnimatedSprite.class).setEnabled(true);
+            spatial.getControl(AnimatedSprite2D.class).setEnabled(true);
         } else {
-            spatial.getControl(AnimatedSprite.class).setEnabled(false);
+            spatial.getControl(AnimatedSprite2D.class).setEnabled(false);
         }
 
         Vector2 position = getTransform().getTranslation();
@@ -377,20 +398,20 @@ public class Player extends KinematicBody2D {
 
         Sprite sprite = (Sprite) ((Geometry) spatial).getMesh();
         if ( velocity.x != 0 ) {
-            spatial.getControl(AnimatedSprite.class).playAnimation("walk", 0.15f);
+            spatial.getControl(AnimatedSprite2D.class).playAnimation("walk", 0.15f);
             sprite.flipV(false);
 
             sprite.flipH(velocity.x < 0);
         } else if ( velocity.y != 0 ) {
-            spatial.getControl(AnimatedSprite.class).playAnimation("up", 0.15f);
+            spatial.getControl(AnimatedSprite2D.class).playAnimation("up", 0.15f);
             sprite.flipV(velocity.y < 0);
         }
     }
 
-    private void queueFree() {
+    private void squeueFree() {
         if (spatial.removeFromParent()) {
-            physicsSpace.getPhysicsWorld().removeStepListener(_on_Step_Listener);
-            physicsSpace.getPhysicsWorld().removeBody(this);
+            physicsSpace.removeStepListener(_on_Step_Listener);
+            physicsSpace.removeBody(this);
 
             InputManager inputManager = app.getInputManager();
             if (inputManager.hasMapping(MOVE_DOWN)) {
@@ -412,9 +433,11 @@ public class Player extends KinematicBody2D {
 
         Sprite sprite = new Sprite(1.5F, 1.5F);
         Geometry geom = new Geometry("Player", sprite);
+        geom.setMaterial(mat);
+        geom.setQueueBucket(RenderQueue.Bucket.Transparent);
 
         // Add the following animations.
-        AnimatedSprite animatedSprite = new AnimatedSprite();
+        AnimatedSprite2D animatedSprite = new AnimatedSprite2D();
         animatedSprite.addAnimation("walk", new Texture[] {
                 TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_walk1.png"),
                 TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_walk2.png")
@@ -424,12 +447,9 @@ public class Player extends KinematicBody2D {
                 TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_up2.png")
         });
 
-        animatedSprite.setSpeed(0.60F);
+        animatedSprite.setAnimationSpeed(0.60F);
 
-        geom.setMaterial(mat);
-        geom.setQueueBucket(RenderQueue.Bucket.Transparent);
-
-        BodyFixture fixture = new BodyFixture(GeometryUtilities.createCapsule(0.8, 1.1));
+        BodyFixture fixture = new BodyFixture(GeometryUtilities.dyn4jCreateCapsule(0.8, 1.1));
         fixture.setFilter(new LayerFilter(0));
 
         Player player = new Player(app);
