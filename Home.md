@@ -1,3 +1,5 @@
+> # Work in progress (jMe3GL2 v3.0.0)
+
 # Your first 2D game
 
 In this step-by-step tutorial series, you will create your first complete 2D game. By the end of the series, you will have a simple yet complete game of your own, like the image below.
