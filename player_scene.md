@@ -101,7 +101,7 @@ Add 2 animations for the player character.
 ```java
 ...
 // Add the following animations.
-AnimatedSprite animatedSprite = new AnimatedSprite();
+AnimatedSprite2D animatedSprite = new AnimatedSprite2D();
 animatedSprite.addAnimation("walk", new Texture[] {
     TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_walk1.png"),
     TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_walk2.png")
@@ -111,7 +111,7 @@ animatedSprite.addAnimation("up", new Texture[] {
      TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_up2.png")
 });
         
-animatedSprite.setSpeed(0.60F);
+animatedSprite.setAnimationSpeed(0.60F);
 geom.addControl(animatedSprite);
 ...
 ```
@@ -151,7 +151,7 @@ Finally add a physical shape (Capsule).
 
 ```java
 ....
-BodyFixture fixture = new BodyFixture(GeometryUtilities.createCapsule(0.8, 1.1));
+BodyFixture fixture = new BodyFixture(GeometryUtilities.dyn4jCreateCapsule(0.8, 1.1));
 fixture.setFilter(new LayerFilter(0));
 
 player.addFixture(fixture);
@@ -171,48 +171,45 @@ public final class Player extends KinematicBody2D {
     public Player(Dodgethecreeps app) {
     }
 
-    @Override
     protected void ready() {
 
     }
 
-    @Override
     protected void physicsProcess(float delta) {
 
     }
 
     public static Player getNewInstancePlayer(Dodgethecreeps app) {
         AssetManager assetManager = app.getAssetManager();
-        
+
         Material mat = MaterialUtilities.getUnshadedMaterialFromClassPath(assetManager, "Textures/playerGrey_walk1.png");
         mat.setFloat("AlphaDiscardThreshold", 0.0F);
-        
-        Sprite sprite = new Sprite(1.5F, 1.5F);        
+
+        Sprite sprite = new Sprite(1.5F, 1.5F);
         Geometry geom = new Geometry("Player", sprite);
-        
-        // Add the following animations.
-        AnimatedSprite animatedSprite = new AnimatedSprite();
-        animatedSprite.addAnimation("walk", new Texture[] {
-            TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_walk1.png"),
-            TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_walk2.png")
-        });
-        animatedSprite.addAnimation("up", new Texture[] {
-            TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_up1.png"),
-            TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_up2.png")
-        });
-        
-        animatedSprite.setSpeed(0.60F);
-        
         geom.setMaterial(mat);
         geom.setQueueBucket(RenderQueue.Bucket.Transparent);
-        
-        BodyFixture fixture = new BodyFixture(GeometryUtilities.createCapsule(0.8, 1.1));
+
+        // Add the following animations.
+        AnimatedSprite2D animatedSprite = new AnimatedSprite2D();
+        animatedSprite.addAnimation("walk", new Texture[] {
+                TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_walk1.png"),
+                TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_walk2.png")
+        });
+        animatedSprite.addAnimation("up", new Texture[] {
+                TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_up1.png"),
+                TextureUtilities.getTextureFromClassPath(assetManager, "Textures/playerGrey_up2.png")
+        });
+
+        animatedSprite.setAnimationSpeed(0.60F);
+
+        BodyFixture fixture = new BodyFixture(GeometryUtilities.dyn4jCreateCapsule(0.8, 1.1));
         fixture.setFilter(new LayerFilter(0));
-        
+
         Player player = new Player(app);
         player.addFixture(fixture);
         player.setMass(MassType.NORMAL);
-        
+
         geom.addControl(player);
         geom.addControl(animatedSprite);
         return player;
@@ -259,7 +256,7 @@ protected void onEnable() {
 @Override
 protected void onDisable() {
     ...
-    World<PhysicsBody2D> world = dyn4jAppState.getPhysicsSpace().getPhysicsWorld();
+    World<PhysicsBody2D> world = dyn4jAppState.getPhysicsSpace();
     if (world != null) {
         world.removeAllBodies();
     }
@@ -274,11 +271,11 @@ At the moment your code should look similar to the following:
 package e.g.dodgethecreeps.screen;
 ...
 public class GameSceneAppState extends AbstractScreen {
+    private Node rootNode;
 
     private Dyn4jAppState<PhysicsBody2D> dyn4jAppState;
     private TimerAppState timerAppState;
     private Player player;
-    private Node rootNode;
 
     @Override
     protected void initialize(Application app) {
@@ -305,7 +302,7 @@ public class GameSceneAppState extends AbstractScreen {
     @Override
     protected void onDisable() {
         super.onDisable();
-        World<PhysicsBody2D> world = dyn4jAppState.getPhysicsSpace().getPhysicsWorld();
+        World<PhysicsBody2D> world = dyn4jAppState.getPhysicsSpace();
         if (world != null) {
             world.removeAllBodies();
         }
