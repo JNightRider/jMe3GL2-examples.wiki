@@ -48,7 +48,7 @@ Don't forget to add the dependencies: **jMe3GL2**, **jMe3HUDL** and **Dyn4j** (_
 ```gradle
 dependencies {
 ...
-implementation 'org.dyn4j:dyn4j:5.0.1'
+implementation 'org.dyn4j:dyn4j:5.0.2'
 
 // local
 implementation name: 'jMe3GL2-core-3.0.0'
