@@ -254,10 +254,7 @@ public final class Dodgethecreeps extends SimpleApplication {
     }
 
     @Override
-    public void simpleInitApp() {
-        setDisplayFps(false);
-        setDisplayStatView(false);
-        
+    public void simpleInitApp() {        
         // Initialize the globals access so that the default
         // components can find what they need.
         GuiGlobals.initialize(this);
