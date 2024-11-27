@@ -410,7 +410,7 @@ public final class Player extends KinematicBody2D {
     }
 
     @Override
-    public void squeueFree() {
+    public void queueFree() {
         if (spatial.removeFromParent()) {
             physicsSpace.removeStepListener(_on_Step_Listener);
             physicsSpace.removeBody(this);
