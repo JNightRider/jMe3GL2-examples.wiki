@@ -66,7 +66,7 @@ public void simpleInitApp() {
     setDisplayFps(false);
     setDisplayStatView(false);
 ...
-    dyn4jAppState.setDebug(true);
+    dyn4jAppState.setDebugEnabled(false);
 ...
 }
 ```
@@ -81,9 +81,9 @@ There's still much to learn, but you can take a moment to appreciate what you ac
 This entire series of tutorials is thanks to the **Godot** documentation. Maybe this game is just a version for another engine, don't stop there; In the 2D world with JME3 I was able to go further. Your only limit is your imagination
 
 ### See also
-* [Godot](https://godotengine.org/)
 * [jMonkeyEngine](https://jmonkeyengine.org/)
 * [Dyn4j](https://dyn4j.org/)
+* [Godot](https://godotengine.org/)
 
 Project source code: [__link__](https://github.com/JNightRide/jMe3GL2-examples/tree/master/dodge_the_creeps)
 
