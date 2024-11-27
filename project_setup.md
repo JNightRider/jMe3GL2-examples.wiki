@@ -7,19 +7,19 @@ jMonkeyEngine is not bound to any specific IDE or SDK and it can be used as any 
 Enter the official '[initializer](https://jmonkeyengine.org/start/)' page offered by JME3 to create projects.
 
 ### 1. When creating the project, a name is established as well as its domain (initial package that uses java).
-<img src="https://github.com/JNightRide/jMe3GL2-examples/blob/master/wiki_resource/01.png" width="1500" />
+<img src="https://github.com/JNightRider/jMe3GL2-examples/blob/master/wiki_resource/01.png" width="1500" />
 
 ### 2. Select the platform
-<img src="https://github.com/JNightRide/jMe3GL2-examples/blob/master/wiki_resource/02.png" width="1500" />
+<img src="https://github.com/JNightRider/jMe3GL2-examples/blob/master/wiki_resource/02.png" width="1500" />
 
 ### 3. Select the following libraries
-<img src="https://github.com/JNightRide/jMe3GL2-examples/blob/master/wiki_resource/03.png" width="1500" />
+<img src="https://github.com/JNightRider/jMe3GL2-examples/blob/master/wiki_resource/03.png" width="1500" />
 
 ### 4. In option "*Other Community Libraries*", select.
-<img src="https://github.com/JNightRide/jMe3GL2-examples/blob/master/wiki_resource/04.png" width="1500" />
+<img src="https://github.com/JNightRider/jMe3GL2-examples/blob/master/wiki_resource/04.png" width="1500" />
 
 ### 5. Download the project.
-<img src="https://github.com/JNightRide/jMe3GL2-examples/blob/master/wiki_resource/05.png" width="1500" />
+<img src="https://github.com/JNightRider/jMe3GL2-examples/blob/master/wiki_resource/05.png" width="1500" />
 
 ## Gradle
 
@@ -27,7 +27,7 @@ Enter the official '[initializer](https://jmonkeyengine.org/start/)' page offere
 
 Download the libraries and add them as a local dependency:
 - [jMe3GL2](https://github.com/JNightRider/jMe3GL2/releases/tag/v3.0.0)
-- [jMe3HUDL](https://github.com/JNightRide/jMe3HUDL/releases/tag/v1.0.0)
+- [jMe3HUDL](https://github.com/JNightRider/jMe3HUDL/releases/tag/v1.0.0)
 
 ### Repositories
 
@@ -71,8 +71,8 @@ Downloaded resources are placed in the following folders:
 3. **Font**: -> resources/Interface/Fonts
 4. **Icons (Desktop)**: -> resources/Interface/Icons
 
-<img src="https://github.com/JNightRide/jMe3GL2-examples/blob/master/wiki_resource/pro_dir_01.png" height="550" />
-<img src="https://github.com/JNightRide/jMe3GL2-examples/blob/master/wiki_resource/pro_dir_02.png" height="550" />
+<img src="https://github.com/JNightRider/jMe3GL2-examples/blob/master/wiki_resource/pro_dir_01.png" height="550" />
+<img src="https://github.com/JNightRider/jMe3GL2-examples/blob/master/wiki_resource/pro_dir_02.png" height="550" />
 
 ## Set up project (code)
 
