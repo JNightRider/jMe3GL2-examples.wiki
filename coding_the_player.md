@@ -242,7 +242,8 @@ Now that almost everything is prepared, create a method that can release resourc
 
 ```java
 ...
-private void queueFree() {
+@Override
+public void queueFree() {
     if (spatial.removeFromParent()) {
         physicsSpace.removeStepListener(_on_Step_Listener);
         physicsSpace.removeBody(this);
