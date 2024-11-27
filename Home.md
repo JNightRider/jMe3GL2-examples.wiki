@@ -15,12 +15,12 @@ JME3 is a 3D oriented engine, but with a little work we can use it in the 2D env
 
 This step-by-step tutorial is intended for beginners who followed the complete Getting Started:
 - [Engine Wiki](https://wiki.jmonkeyengine.org/docs/3.4/documentation.html)
-- [jMe3GL2 Wiki](https://github.com/JNightRide/jMe3GL2/wiki)
+- [jMe3GL2 Wiki](https://github.com/JNightRider/jMe3GL2/wiki)
 
 We prepared some game assets you'll need to download so we can jump straight to the code. You can download them by clicking the link below.
 
-[assets - dodge_the_creeps](https://github.com/JNightRide/jMe3GL2-examples/releases/tag/v1.0.0)
+[assets - dodge_the_creeps](https://github.com/JNightRider/jMe3GL2-examples/releases/tag/v1.0.0)
 
 
 ***
-[Next](https://github.com/JNightRide/jMe3GL2-examples/wiki/project_setup)
+[Next](https://github.com/JNightRider/jMe3GL2-examples/wiki/project_setup)
