@@ -4,7 +4,7 @@ Now it's time to bring everything we did together into a playable game scene.
 
 Open class `GameSceneAppState`
 
-- Create the following variables (timers - `jme3gl2.util.Timer`).
+- Create the following variables (timers - `org.je3gl.util.Timer`).
 ```java
 ...
 private Timer mobTimer,     // Enemy timer; Manage the spawn time of enemies.
@@ -17,16 +17,16 @@ private Timer mobTimer,     // Enemy timer; Manage the spawn time of enemies.
 - Create the following tasks for the timers:
 ```java
 ...
-private final TimerTask _on_MobTimer_timeout = () -> {
+private final TimerTask _on_MobTimer_timeout = (t) -> {
 };
 
-private final TimerTask _on_ScoreTimer_timeout = () -> {
+private final TimerTask _on_ScoreTimer_timeout = (t) -> {
 };
 
-private final TimerTask _on_StartTimer_timeou = () -> {
+private final TimerTask _on_StartTimer_timeout = (t) -> {
 };
 
-private final TimerTask _on_MessageTimer_timeout = () -> {
+private final TimerTask _on_MessageTimer_timeout = (t) -> {
 };
 ...
 ```
@@ -36,7 +36,7 @@ private final TimerTask _on_MessageTimer_timeout = () -> {
 ...
 mobTimer     = timerAppState.attachTimer("MobTimer",     new Timer(0.5F).attachTask(_on_MobTimer_timeout), 0.60F);
 scoreTimer   = timerAppState.attachTimer("ScoreTimer",   new Timer(0.75F).attachTask(_on_ScoreTimer_timeout), 0.60F);
-startTimer   = timerAppState.attachTimer("StartTimer",   new Timer(1.05F).attachTask(_on_StartTimer_timeou), 0.60F);
+startTimer   = timerAppState.attachTimer("StartTimer",   new Timer(1.05F).attachTask(_on_StartTimer_timeout), 0.60F);
 messageTimer = timerAppState.attachTimer("MessageTimer", new Timer(1.0F).attachTask(_on_MessageTimer_timeout), 0.60F);
 ...
 ```
@@ -118,7 +118,7 @@ mobSpawnLocation.add(new Vector2(cam.getFrustumLeft(), cam.getFrustumBottom()),
 ```
 > Don't forget to declare `MobSpawnLocation mobSpawnLocation` as a global variable.
 
-- In `_on_MobTimer_timeout()`, we will create a mob instance, pick a random starting location along the `MobSpawnLocation`, and set the mob in motion. We'll pick a random value between 1.50 and 2.50 for how fast each mob will move (it would be boring if they were all moving at the same speed).
+- In `_on_MobTimer_timeout(t)`, we will create a mob instance, pick a random starting location along the `MobSpawnLocation`, and set the mob in motion. We'll pick a random value between 1.50 and 2.50 for how fast each mob will move (it would be boring if they were all moving at the same speed).
 
 ```java
 Mob mob = Mob.getNewInstanceMob((Dodgethecreeps) getApplication());
@@ -137,9 +137,9 @@ mob.setLinearVelocity(velocity.rotate(direction));
 dyn4jAppState.getPhysicsSpace().addBody(mob);
 rootNode.attachChild(mob.getJmeObject());
         
-mobTimer.reset();
+t.reset();
 ```
-> **NOTE**: Don't forget to restart the timer with `mobTimer.reset()`, to avoid an infinite repetition of this task.
+> **NOTE**: Don't forget to restart the timer with `t.reset(t)`, to avoid an infinite repetition of this task.
 
 ## Testing the scene
 
@@ -164,23 +164,23 @@ protected void onEnable() {
 }
 ```
 
-- The `_on_StartTimer_timeou` task is where you start the game logic.
+- The `_on_StartTimer_timeout(t)` task is where you start the game logic.
 ```java
-private final TimerTask _on_StartTimer_timeou = () -> {
+private final TimerTask _on_StartTimer_timeout = (t) -> {
     player.setEnabled(true);
 
     mobTimer.start();
     scoreTimer.start();
 
-    startTimer.stop();
+    t.stop();
 };
 ```
 
-- Every second (approximately) the player must gain a point, task `_on_ScoreTimer_timeout()` performs this point increase.
+- Every second (approximately) the player must gain a point, task `_on_ScoreTimer_timeout(t)` performs this point increase.
 ```java
-private final TimerTask _on_ScoreTimer_timeout = () -> {
+private final TimerTask _on_ScoreTimer_timeout = (t) -> {
     score += 1;
-    scoreTimer.reset();
+    t.reset();
 };
 ```
 
@@ -230,17 +230,18 @@ At the moment your code should look similar to the following:
 package e.g.dodgethecreeps.screen;
 ...
 public class GameSceneAppState extends AbstractScreen {
+    private Node rootNode;
 
     private Dyn4jAppState<PhysicsBody2D> dyn4jAppState;
     private TimerAppState timerAppState;
     private Player player;
-    private Node rootNode;
 
-    private MobSpawnLocation mobSpawnLocation;
     private Timer mobTimer,     // Enemy timer; Manage the spawn time of enemies.
                   scoreTimer,   // Score timer; Manage time to earn a score.
                   startTimer,   // Manage some preparation time before starting the game.
                   messageTimer; // Timer to display a "Game Over" message
+
+    private MobSpawnLocation mobSpawnLocation;
 
     private int score = 0;
 
@@ -257,7 +258,7 @@ public class GameSceneAppState extends AbstractScreen {
 
         mobTimer     = timerAppState.attachTimer("MobTimer",     new Timer(0.5F).attachTask(_on_MobTimer_timeout), 0.60F);
         scoreTimer   = timerAppState.attachTimer("ScoreTimer",   new Timer(0.75F).attachTask(_on_ScoreTimer_timeout), 0.60F);
-        startTimer   = timerAppState.attachTimer("StartTimer",   new Timer(1.05F).attachTask(_on_StartTimer_timeou), 0.60F);
+        startTimer   = timerAppState.attachTimer("StartTimer",   new Timer(1.05F).attachTask(_on_StartTimer_timeout), 0.60F);
         messageTimer = timerAppState.attachTimer("MessageTimer", new Timer(1.0F).attachTask(_on_MessageTimer_timeout), 0.60F);
 
         Camera cam = application.getCamera();
@@ -275,7 +276,7 @@ public class GameSceneAppState extends AbstractScreen {
                              new Vector2(cam.getFrustumLeft(), cam.getFrustumTop()));
     }
 
-    private final TimerTask _on_MobTimer_timeout = () -> {
+    private final TimerTask _on_MobTimer_timeout = (t) -> {
         Mob mob = Mob.getNewInstanceMob((Dodgethecreeps) getApplication());
 
         Vector2 position = mobSpawnLocation.getRandomPath();
@@ -292,25 +293,24 @@ public class GameSceneAppState extends AbstractScreen {
         dyn4jAppState.getPhysicsSpace().addBody(mob);
         rootNode.attachChild(mob.getJmeObject());
 
-        mobTimer.reset();
+        t.reset();
     };
 
-    private final TimerTask _on_ScoreTimer_timeout = () -> {
+    private final TimerTask _on_ScoreTimer_timeout = (t) -> {
         score += 1;
-        scoreTimer.reset();
+        t.reset();
     };
 
-    private final TimerTask _on_StartTimer_timeou = () -> {
+    private final TimerTask _on_StartTimer_timeout = (t) -> {
         player.setEnabled(true);
 
         mobTimer.start();
         scoreTimer.start();
 
-        startTimer.stop();
+        t.stop();
     };
 
-    private final TimerTask _on_MessageTimer_timeout = () -> {
-
+    private final TimerTask _on_MessageTimer_timeout = (t) -> {
     };
 
     public void gameOver() {
@@ -320,22 +320,21 @@ public class GameSceneAppState extends AbstractScreen {
     @Override
     protected void onEnable() {
         super.onEnable();
-        score = 0;
-
         player = Player.getNewInstancePlayer((Dodgethecreeps) getApplication());
         player.translate(0, -1.5);
-        player.setEnabled(false);
 
         dyn4jAppState.getPhysicsSpace().addBody(player);
         rootNode.attachChild(player.getJmeObject());
 
+        score = 0;
+        player.setEnabled(false);
         startTimer.start();
     }
 
     @Override
     protected void onDisable() {
         super.onDisable();
-        World<PhysicsBody2D> world = dyn4jAppState.getPhysicsSpace().getPhysicsWorld();
+        World<PhysicsBody2D> world = dyn4jAppState.getPhysicsSpace();
         if (world != null) {
             world.removeAllBodies();
         }
