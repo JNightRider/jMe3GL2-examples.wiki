@@ -66,6 +66,7 @@ as.addAnimation("walk", new Texture[] {
         TextureUtilities.getTextureFromClassPath(assetManager, "Textures/enemyWalking_2.png")
 });
 as.setAnimationSpeed(0.60f);
+geom.addControl(as);
 ...
 ```
 ### Shape
@@ -349,6 +350,7 @@ public class Mob extends RigidBody2D {
 
         Mob mob = new Mob(app.getCamera());
         mob.setMass(MassType.FIXED_LINEAR_VELOCITY);
+        geom.addControl(as);
         geom.addControl(mob);
         return mob;
     }
