@@ -1,4 +1,4 @@
-# Your first 2D game (JME3 v3.7.0 | jMe3GL2 v3.0.0)
+# Your first 2D game (JME3 v3.8.1 | jMe3GL2 v3.1.0)
 
 In this step-by-step tutorial series, you will create your first complete 2D game. By the end of the series, you will have a simple yet complete game of your own, like the image below.
 
