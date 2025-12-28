@@ -26,7 +26,7 @@ Enter the official '[initializer](https://jmonkeyengine.org/start/)' page offere
 ### Libraries
 
 Download the libraries and add them as a local dependency:
-- [jMe3GL2](https://github.com/JNightRider/jMe3GL2/releases/tag/v3.0.0)
+- [jMe3GL2](https://github.com/JNightRider/jMe3GL2/releases/tag/v3.1.0)
 - [jMe3HUDL](https://github.com/JNightRider/jMe3HUDL/releases/tag/v1.0.0)
 
 ### Repositories
@@ -36,6 +36,7 @@ Create a new folder in your project root directory with name 'lib' and edit the 
 ```gradle
 repositories {
 ...
+    maven { url "https://jitpack.io"  }
     // to find libraries in the project's "lib" directory
     flatDir { dirs "${rootProject.projectDir}/lib" }
 ...
@@ -48,12 +49,14 @@ Don't forget to add the dependencies: **jMe3GL2**, **jMe3HUDL** and **Dyn4j** (_
 ```gradle
 dependencies {
 ...
+// jMe3GL2
+implementation 'com.github.JNightRider.jMe3GL2:jMe3GL2-core:3.1.0'
+implementation 'com.github.JNightRider.jMe3GL2:jMe3GL2-jawt:3.1.0'
+implementation 'com.github.JNightRider.jMe3GL2:jMe3GL2-dyn4j:3.1.0'
+implementation 'com.github.JNightRider.jMe3GL2:jMe3GL2-plugins:3.1.0'
 implementation 'org.dyn4j:dyn4j:5.0.2'
 
 // local
-implementation name: 'jMe3GL2-core-3.0.0'
-implementation name: 'jMe3GL2-jawt-3.0.0'
-implementation name: 'jMe3GL2-plugins-3.0.0'
 implementation name: 'jMe3HUDL-1.0-SNAPSHOT'
 ...
 }
@@ -122,6 +125,7 @@ stateManager.attach(dyn4jAppState);
         
 // Set the camera to 2D, with a distance of 5 units.
 Camera2DRenderer camera2DRenderer = new Camera2DRenderer(Camera2DRenderer.GLRendererType.GLX_25D, 5.0F, 0.01F);
+camera2DRenderer.setUnitComparator(Vector3f.UNIT_Z, UnitComparator.UType.World, RenderQueue.Bucket.Transparent);
 stateManager.attach(camera2DRenderer);
         
 // auxiliary states
@@ -207,6 +211,8 @@ package e.g.dodgethecreeps;
 
 import com.jme3.app.SimpleApplication;
 import com.jme3.math.ColorRGBA;
+import com.jme3.math.Vector3f;
+import com.jme3.renderer.queue.RenderQueue;
 import com.jme3.system.AppSettings;
 import com.jme3.system.JmeSystem;
 import com.simsilica.lemur.GuiGlobals;
@@ -222,6 +228,7 @@ import org.je3gl.physics.Dyn4jAppState;
 import org.je3gl.physics.ThreadingType;
 import org.je3gl.physics.control.PhysicsBody2D;
 import org.je3gl.renderer.Camera2DRenderer;
+import org.je3gl.renderer.UnitComparator;
 import org.je3gl.util.TimerAppState;
 
 public final class Dodgethecreeps extends SimpleApplication {
@@ -270,6 +277,7 @@ public final class Dodgethecreeps extends SimpleApplication {
         
         // Set the camera to 2D, with a distance of 5 units.
         Camera2DRenderer camera2DRenderer = new Camera2DRenderer(Camera2DRenderer.GLRendererType.GLX_25D, 5.0F, 0.01F);
+        camera2DRenderer.setUnitComparator(Vector3f.UNIT_Z, UnitComparator.UType.World, RenderQueue.Bucket.Transparent);
         stateManager.attach(camera2DRenderer);
         
         // auxiliary states
