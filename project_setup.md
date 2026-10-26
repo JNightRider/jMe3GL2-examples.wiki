@@ -126,7 +126,7 @@ dyn4jAppState.setDebugEnabled(true);
 stateManager.attach(dyn4jAppState);
         
 // Set the camera to 2D, with a distance of 5 units.
-Camera2DRenderer camera2DRenderer = new Camera2DRenderer(Camera2DRenderer.GLRendererType.GLX_25D, 5.0F, 0.01F);
+Camera2DAppSate camera2DRenderer = new Camera2DAppSate(1.0f);
 camera2DRenderer.setUnitComparator(Vector3f.UNIT_Z, UnitComparator.UType.World, RenderQueue.Bucket.Transparent);
 stateManager.attach(camera2DRenderer);
         
@@ -278,7 +278,7 @@ public final class Dodgethecreeps extends SimpleApplication {
         stateManager.attach(dyn4jAppState);
         
         // Set the camera to 2D, with a distance of 5 units.
-        Camera2DRenderer camera2DRenderer = new Camera2DRenderer(Camera2DRenderer.GLRendererType.GLX_25D, 5.0F, 0.01F);
+        Camera2DAppSate camera2DRenderer = new Camera2DAppSate(1.0f);
         camera2DRenderer.setUnitComparator(Vector3f.UNIT_Z, UnitComparator.UType.World, RenderQueue.Bucket.Transparent);
         stateManager.attach(camera2DRenderer);
         
