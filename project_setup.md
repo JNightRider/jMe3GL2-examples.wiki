@@ -26,7 +26,6 @@ Enter the official '[initializer](https://jmonkeyengine.org/start/)' page offere
 ### Libraries
 
 Download the libraries and add them as a local dependency:
-- [jMe3GL2](https://github.com/JNightRider/jMe3GL2/releases/tag/v3.1.0)
 - [jMe3HUDL](https://github.com/JNightRider/jMe3HUDL/releases/tag/v1.0.0)
 
 ### Repositories
@@ -50,10 +49,13 @@ Don't forget to add the dependencies: **jMe3GL2**, **jMe3HUDL** and **Dyn4j** (_
 dependencies {
 ...
 // jMe3GL2
-implementation 'com.github.JNightRider.jMe3GL2:jMe3GL2-core:3.1.0'
-implementation 'com.github.JNightRider.jMe3GL2:jMe3GL2-jawt:3.1.0'
-implementation 'com.github.JNightRider.jMe3GL2:jMe3GL2-dyn4j:3.1.0'
-implementation 'com.github.JNightRider.jMe3GL2:jMe3GL2-plugins:3.1.0'
+
+implementation 'io.github.jnightrider:jMe3GL2-core:3.2.0'
+implementation 'io.github.jnightrider:jMe3GL2-dyn4j:3.2.0'
+implementation 'io.github.jnightrider:jMe3GL2-box2d:3.2.0'
+implementation 'io.github.jnightrider:jMe3GL2-jawt:3.2.0'
+implementation 'io.github.jnightrider:jMe3GL2-plugins:3.2.0'
+
 implementation 'org.dyn4j:dyn4j:5.0.2'
 
 // local
