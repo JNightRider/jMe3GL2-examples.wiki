@@ -229,7 +229,7 @@ import javax.imageio.ImageIO;
 import org.je3gl.physics.Dyn4jAppState;
 import org.je3gl.physics.ThreadingType;
 import org.je3gl.physics.control.PhysicsBody2D;
-import org.je3gl.renderer.Camera2DRenderer;
+import org.je3gl.renderer.Camera2DAppSate;
 import org.je3gl.renderer.UnitComparator;
 import org.je3gl.util.TimerAppState;
 
