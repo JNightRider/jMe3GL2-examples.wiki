@@ -50,13 +50,11 @@ dependencies {
 ...
 // jMe3GL2
 
-implementation 'io.github.jnightrider:jMe3GL2-core:3.2.0'
-implementation 'io.github.jnightrider:jMe3GL2-dyn4j:3.2.0'
-implementation 'io.github.jnightrider:jMe3GL2-box2d:3.2.0'
-implementation 'io.github.jnightrider:jMe3GL2-jawt:3.2.0'
-implementation 'io.github.jnightrider:jMe3GL2-plugins:3.2.0'
-
-implementation 'org.dyn4j:dyn4j:5.0.2'
+implementation 'io.github.jnightrider:jMe3GL2-core:3.2.2'
+implementation 'io.github.jnightrider:jMe3GL2-dyn4j:3.2.2'
+implementation 'io.github.jnightrider:jMe3GL2-box2d:3.2.2'
+implementation 'io.github.jnightrider:jMe3GL2-jawt:3.2.2'
+implementation 'io.github.jnightrider:jMe3GL2-plugins:3.2.2'
 
 // local
 implementation name: 'jMe3HUDL-1.0-SNAPSHOT'
